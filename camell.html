@@ -20,7 +20,7 @@
 <div class="form-row"><div><label for="piece">Peça de interesse</label><select id="piece" name="piece"><option value="">Ainda não sei</option><option>Camisa casual</option><option>Polo masculina</option><option>Calça casual</option></select></div><div><label for="size">Tamanho</label><select id="size" name="size"><option value="">Não sei / não se aplica</option><option>P</option><option>M</option><option>G</option><option>GG</option></select></div></div>
 <div><label for="reason">Como a loja pode ajudar?</label><select id="reason" name="reason"><option value="estoque">Consultar preço e disponibilidade</option><option value="visita">Planejar uma visita</option><option value="presente">Escolher um presente</option></select></div>
 <button type="submit" class="btn primary">Montar mensagem</button>
-<div id="preview" hidden><label for="draft">Mensagem para conferir</label><textarea id="draft" readonly></textarea><div class="actions"><a id="wa" class="btn primary" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a><button id="copy" type="button" class="btn">Copiar texto</button></div><p class="muted">A conversa abre com a mensagem preenchida. Você decide se quer enviar.</p></div>
+<div id="preview" hidden><label for="draft">Mensagem para conferir</label><textarea id="draft" readonly></textarea><div class="actions"><a id="wa" class="btn primary" target="_blank" rel="noopener noreferrer">Abrir no WhatsApp</a><button id="copy" type="button" class="btn">Copiar texto</button></div><p class="muted" id="route-note">A conversa abre com a mensagem preenchida. Você decide se quer enviar.</p></div>
 <p class="sr" id="status" role="status" aria-live="polite"></p>
 </form></section>
 <section class="section" id="unidades" aria-labelledby="stores-title"><p class="brow">03 / Na Paraíba</p><h2 id="stores-title">Encontre a Camell.</h2><p class="intro">Unidades e canais de atendimento conforme os links da marca.</p><div class="units">
@@ -36,8 +36,8 @@
 <script>
 (()=>{const $=s=>document.querySelector(s),form=$('#finder'),branch=$('#branch'),piece=$('#piece'),size=$('#size'),reason=$('#reason'),preview=$('#preview'),out=$('#draft'),status=$('#status'),go=$('#wa');
 const data={
-'Mamanguape':{phone:'5583991012256',place:'Praça Padre João, 48 · Centro'},
-'Sapé':{phone:'5583993546262',place:'Confirme o endereço com a unidade.'},
+'Mamanguape':{phone:null,place:'Praça Padre João, 48 · Centro'},
+'Sapé':{phone:null,place:'Confirme o endereço com a unidade.'},
 'Guarabira':{phone:'5583993687407',place:'Rua Costa Beiriz · Centro'}
 };
 const letter=['P','M','G','GG'],numeric=['38','40','42','44','46'];
@@ -50,7 +50,7 @@ let text=intro;
 if(reason.value==='visita'){text+='Quero planejar uma visita'+(item?' para conhecer opções de '+item.toLowerCase()+fit:'')+'. Podem confirmar o endereço e o horário?';}
 else if(reason.value==='presente'){text+='Procuro um presente'+(item?' e pensei em '+item.toLowerCase()+fit:'')+'. Podem me mostrar algumas opções e os preços?';}
 else{text+=item?'Gostaria de consultar '+item.toLowerCase()+fit+'. Podem informar o preço e se está disponível?':'Gostaria de conhecer os modelos disponíveis e os preços. Podem me ajudar?';}
-out.value=text;go.href='https://wa.me/'+unit.phone+'?text='+encodeURIComponent(text);preview.hidden=false;status.textContent='Mensagem pronta para '+branch.value+'.';out.focus();});
+out.value=text;if(unit.phone){go.href='https://wa.me/'+unit.phone+'?text='+encodeURIComponent(text);go.textContent='Abrir no WhatsApp';$('#route-note').textContent='A conversa abre com a mensagem preenchida. Você decide se quer enviar.';}else{go.href='https://www.instagram.com/camellmann/';go.textContent='Conferir contato no Instagram';$('#route-note').textContent='Os canais da Camell mostram números diferentes para esta unidade. Copie sua consulta e confirme o número no perfil oficial antes de enviar.';}preview.hidden=false;status.textContent='Mensagem pronta para '+branch.value+'.';out.focus();});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(out.value);status.textContent='Mensagem copiada.';$('#copy').textContent='Texto copiado';}catch{out.focus();out.select();status.textContent='Mensagem selecionada. Use a opção copiar.';}});
 })();
 </script></body></html>
