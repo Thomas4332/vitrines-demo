@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Sync IT | Serviços de TI para empresas e hotéis</title>
   <link rel="icon" href="marca.png">
-  <link rel="stylesheet" href="estilo.css?v=5">
+  <link rel="stylesheet" href="estilo.css?v=6">
   <script defer src="contato.js"></script>
 </head>
 <body>
@@ -47,13 +47,33 @@
     <section id="servicos" class="bloco">
       <div class="wrap colunas">
         <div class="secao"><h2>Serviços</h2><p>Contrate apoio para uma necessidade específica ou para a gestão da TI.</p></div>
-        <ul class="servicos" role="list">
-          <li><h3>Infraestrutura de TI</h3><p>Administração de redes, servidores e backups, com acompanhamento de desempenho.</p></li>
-          <li><h3>Segurança da informação</h3><p>Revisão de políticas e controles para proteger os dados da empresa.</p></li>
-          <li><h3>Cloud e Microsoft 365</h3><p>Migração para a nuvem, configuração do Microsoft 365 e automação.</p></li>
-          <li><h3>Suporte e Help Desk</h3><p>Atendimento à equipe e acompanhamento dos chamados em um só portal.</p></li>
-          <li><h3>Gestão de TI terceirizada</h3><p>Monitoramento, suporte e planejamento de TI com uma equipe externa.</p></li>
-        </ul>
+        <div class="lista-por-necessidade">
+          <nav class="atalhos-servico" aria-label="Encontrar serviço por necessidade">
+            <a href="#suporte-ti">Preciso de suporte</a>
+            <a href="#infraestrutura-ti">Quero melhorar a infraestrutura</a>
+            <a href="#gestao-ti">Quero terceirizar a TI</a>
+          </nav>
+          <section class="grupo-servico" id="suporte-ti" aria-labelledby="suporte-ti-titulo">
+            <h3 id="suporte-ti-titulo">Suporte técnico</h3>
+            <ul class="servicos" role="list">
+              <li><h4>Suporte e Help Desk</h4><p>Atendimento à equipe e acompanhamento dos chamados em um só portal.</p></li>
+            </ul>
+          </section>
+          <section class="grupo-servico" id="infraestrutura-ti" aria-labelledby="infraestrutura-ti-titulo">
+            <h3 id="infraestrutura-ti-titulo">Infraestrutura, segurança e nuvem</h3>
+            <ul class="servicos" role="list">
+              <li><h4>Infraestrutura de TI</h4><p>Administração de redes, servidores e backups, com acompanhamento de desempenho.</p></li>
+              <li><h4>Segurança da informação</h4><p>Revisão de políticas e controles para proteger os dados da empresa.</p></li>
+              <li><h4>Cloud e Microsoft 365</h4><p>Migração para a nuvem, configuração do Microsoft 365 e automação.</p></li>
+            </ul>
+          </section>
+          <section class="grupo-servico" id="gestao-ti" aria-labelledby="gestao-ti-titulo">
+            <h3 id="gestao-ti-titulo">Gestão de TI</h3>
+            <ul class="servicos" role="list">
+              <li><h4>Gestão de TI terceirizada</h4><p>Monitoramento, suporte e planejamento de TI com uma equipe externa.</p></li>
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
 
