@@ -7,3 +7,24 @@ form.addEventListener('submit', (evento) => {
 });
 form.addEventListener('input', () => { estado.textContent = ''; });
 form.querySelector('button').disabled = false;
+
+
+const flutuante = document.querySelector('.whatsapp-flutuante');
+const contato = document.querySelector('#contato');
+const rodape = document.querySelector('footer');
+
+if (flutuante && contato && rodape && 'IntersectionObserver' in window) {
+  const visiveis = new Map([[contato, null], [rodape, null]]);
+  const atualizarAtalho = () => {
+    const ocultar = [...visiveis.values()].some((visivel) => visivel !== false);
+    if (ocultar && document.activeElement === flutuante) return;
+    flutuante.hidden = ocultar;
+  };
+  const observador = new IntersectionObserver((entradas) => {
+    for (const entrada of entradas) visiveis.set(entrada.target, entrada.isIntersecting);
+    atualizarAtalho();
+  });
+  observador.observe(contato);
+  observador.observe(rodape);
+  flutuante.addEventListener('blur', () => requestAnimationFrame(atualizarAtalho));
+}

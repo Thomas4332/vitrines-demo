@@ -180,3 +180,33 @@ a.icone-link:hover { background:#e8f2f7; border-color:#7699ad }
 .secao p.aviso-whatsapp { margin-top:.45rem; max-width:36ch; font-size:.875rem }
 .aviso-whatsapp + .numero-contato { margin-top:.25rem }
 .bot, .icone-link { touch-action:manipulation }
+
+
+/* O atalho fica dentro da área segura em telas com barras ou recortes. */
+.whatsapp-flutuante {
+  position:fixed;
+  z-index:5;
+  right:calc(1rem + env(safe-area-inset-right, 0px));
+  bottom:calc(1rem + env(safe-area-inset-bottom, 0px));
+  width:54px;
+  height:54px;
+  padding:0;
+  border:2px solid var(--blue);
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 3px 11px rgb(8 31 43 / .22);
+  display:grid;
+  place-items:center;
+  text-decoration:none;
+  touch-action:manipulation;
+}
+.whatsapp-flutuante[hidden] { display:none }
+.whatsapp-flutuante img { display:block; object-fit:contain }
+.whatsapp-flutuante:focus-visible { outline:3px solid #fff; outline-offset:1px; box-shadow:0 0 0 6px var(--blue) }
+@media (prefers-reduced-motion:no-preference) {
+  .whatsapp-flutuante { transition:transform 150ms ease }
+  .whatsapp-flutuante:active { transform:translateY(1px) }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .whatsapp-flutuante:hover { transform:translateY(-2px) }
+}
