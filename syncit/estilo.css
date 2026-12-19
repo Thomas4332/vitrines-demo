@@ -210,3 +210,45 @@ a.icone-link:hover { background:#e8f2f7; border-color:#7699ad }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .whatsapp-flutuante:hover { transform:translateY(-2px) }
 }
+
+/* Esboço mobile: imagem no fluxo ao lado do título. */
+@media (max-width:730px) {
+  .hero-grade {
+    grid-template-columns:minmax(0,1fr) minmax(88px,34%);
+    grid-template-areas:"intro intro" "titulo foto" "resumo resumo" "acoes acoes";
+    column-gap:clamp(.65rem,3.5vw,1.4rem);
+    row-gap:.75rem;
+    padding-block:1.95rem 1.7rem;
+    align-items:start;
+  }
+  .hero-copia { display:contents }
+  .hero-copia .identificador { grid-area:intro; margin:0 }
+  .hero-novo h1 {
+    grid-area:titulo; align-self:center; max-width:none;
+    font-size:clamp(1.9rem,8.8vw,3.2rem);
+    letter-spacing:-.05em; line-height:1.03;
+  }
+  .hero-novo .resumo { grid-area:resumo; margin:.3rem 0; max-width:50ch }
+  .hero-acoes { grid-area:acoes }
+  .foto-hero { grid-area:foto; align-self:center; aspect-ratio:auto; margin:0; min-width:0; background:none }
+  .foto-hero img {
+    display:block; position:static; width:100%; height:auto;
+    aspect-ratio:1 / 1.08; object-fit:cover; object-position:42% center;
+    border-radius:5px;
+  }
+  .foto-hero figcaption {
+    position:static; padding:.22rem 0 0; background:none;
+    color:#d2e5ef; font-size:.75rem; line-height:1.25;
+  }
+}
+@media(max-width:300px) {
+  .hero-grade { grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "titulo" "foto" "resumo" "acoes" }
+  .foto-hero img { aspect-ratio:16 / 9 }
+}
+@media (max-width:520px) {
+  .ajuda-rapida .wrap { padding-inline-end:calc(3.9rem + env(safe-area-inset-right, 0px)) }
+}
+
+@media (max-width:730px) {
+  .foto-hero img { object-position:49% center }
+}
