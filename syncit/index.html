@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Sync IT | Serviços de TI para empresas e hotéis</title>
   <link rel="icon" href="marca.png">
-  <link rel="stylesheet" href="estilo.css?v=3">
+  <link rel="stylesheet" href="estilo.css?v=4">
   <script defer src="contato.js"></script>
 </head>
 <body>
@@ -30,19 +30,26 @@
   </header>
 
   <main id="conteudo" tabindex="-1">
-    <section class="wrap abertura" aria-labelledby="titulo">
-      <div>
-        <p class="identificador">Sync IT</p>
-        <h1 id="titulo">Serviços de TI para empresas e hotéis</h1>
-        <p class="resumo">A Sync IT cuida de redes, servidores, backups e Microsoft 365. Também dá suporte à equipe e faz a gestão de TI para empresas que preferem terceirizar essa operação.</p>
-        <a class="bot" href="#contato">Fale com a Sync IT</a>
+    <section class="hero-novo" aria-labelledby="titulo">
+      <div class="wrap hero-grade">
+        <div class="hero-copia">
+          <p class="identificador">Gestão de TI e suporte técnico</p>
+          <h1 id="titulo">TI para empresas e hotéis</h1>
+          <p class="resumo">Da rede ao Microsoft 365, a Sync IT cuida da infraestrutura e dá suporte à sua equipe. Você pode contratar um serviço específico ou terceirizar a gestão de TI.</p>
+          <div class="hero-acoes"><a class="bot bot-claro" href="#contato">Fale com a Sync IT</a><a class="hero-link" href="#servicos">Conheça os serviços</a></div>
+        </div>
+        <figure class="foto-hero">
+          <img src="infraestrutura.webp" width="1000" height="820" alt="Corredor de um centro de dados com racks de servidores" fetchpriority="high">
+          <figcaption>Imagem ilustrativa</figcaption>
+        </figure>
       </div>
-      <aside class="ajuda" aria-labelledby="ajuda-titulo">
-        <h2 id="ajuda-titulo">Já é cliente?</h2>
-        <p>Abra ou acompanhe um chamado no portal de suporte.</p>
-        <a href="https://glpi.syncit.com.br/">Acessar o portal</a>
-      </aside>
     </section>
+    <aside class="ajuda-rapida" aria-labelledby="ajuda-titulo">
+      <div class="wrap">
+        <div><h2 id="ajuda-titulo">Já é cliente?</h2><p>Abra ou acompanhe um chamado pelo portal.</p></div>
+        <a href="https://glpi.syncit.com.br/">Acessar o portal de suporte</a>
+      </div>
+    </aside>
 
     <section id="servicos" class="bloco">
       <div class="wrap colunas">
@@ -57,13 +64,17 @@
       </div>
     </section>
 
-    <section id="hotelaria" class="hotelaria">
-      <div class="wrap colunas">
-        <div class="secao"><h2>Hotelaria</h2></div>
-        <div class="hotel-conteudo">
-          <h3>Da recepção à rede dos hóspedes.</h3>
+    <section id="hotelaria" class="hotel-editorial">
+      <div class="wrap hotel-grade">
+        <figure class="foto-hotel">
+          <img src="hotelaria.webp" width="900" height="700" alt="Balcão de recepção de um hotel" loading="lazy" decoding="async">
+          <figcaption>Imagem ilustrativa</figcaption>
+        </figure>
+        <div class="hotel-texto">
+          <p class="identificador">Hotelaria</p>
+          <h2>Da recepção à rede dos hóspedes</h2>
           <p>Suporte de TI para hotéis e pousadas, da conexão usada pelos hóspedes à infraestrutura que a equipe da recepção usa todos os dias.</p>
-          <a href="#contato">Fale sobre a TI do seu hotel</a>
+          <a class="bot" href="#contato">Fale sobre a TI do seu hotel</a>
         </div>
       </div>
     </section>

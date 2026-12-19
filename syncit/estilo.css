@@ -106,3 +106,42 @@ textarea { resize:vertical }
 @media (max-width:520px) {
   .faixa-conteudo { padding-top:.38rem }
 }
+
+/* Composição editorial: uma foto por contexto, sem carrossel ou movimento automático. */
+.hero-novo { background:#092c40; color:#fff }
+.hero-grade { display:grid; grid-template-columns:minmax(0,1.07fr) minmax(0,1fr); align-items:stretch; gap:clamp(1.6rem,6vw,5rem) }
+.hero-copia { align-self:center; padding-block:clamp(2.8rem,6vw,5.65rem) }
+.hero-novo .identificador { color:#bfe2f4 }
+.hero-novo h1 { color:#fff; max-width:13ch; font-size:clamp(2.85rem,6.3vw,5.1rem) }
+.hero-novo .resumo { color:#e1edf4; max-width:43ch }
+.hero-acoes { display:flex; gap:.55rem 1.25rem; align-items:center; flex-wrap:wrap }
+.hero-link { color:#f8fcff; display:inline-flex; min-height:44px; align-items:center; font-weight:650 }
+.hero-novo .bot-claro { color:#0c344c; border-color:#fff; background:#fff }
+.hero-novo .bot-claro:hover,.hero-novo .bot-claro:active { color:#092b40; border-color:#d9edf8; background:#d9edf8 }
+.hero-novo a:focus-visible { outline-color:#a5e0fa }
+.foto-hero,.foto-hotel { position:relative; margin:0; min-width:0; background:#294653 }
+.foto-hero img,.foto-hotel img { display:block; width:100%; height:100%; object-fit:cover }
+.foto-hero img { position:absolute; inset:0; object-position:46% center }
+.foto-hero figcaption,.foto-hotel figcaption { position:absolute; right:.7rem; bottom:.7rem; margin:0; color:#fff; background:#092c40; padding:.26rem .48rem; font-size:.78rem }
+.ajuda-rapida { background:#edf4f8; border-bottom:1px solid #d4e2e9 }
+.ajuda-rapida .wrap { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:.5rem 1.5rem; flex-wrap:wrap; padding-block:.7rem }
+.ajuda-rapida h2 { font-size:1rem }
+.ajuda-rapida p { font-size:.94rem }
+.ajuda-rapida a { display:inline-flex; align-items:center; min-height:44px; font-weight:650 }
+#servicos .colunas { padding-block:clamp(3rem,7vw,5.6rem) }
+.hotel-editorial { background:#e8f1f5; border-block:1px solid #d1e0e8 }
+.hotel-grade { display:grid; grid-template-columns:minmax(0,1.13fr) minmax(0,1fr); gap:clamp(1.5rem,6vw,5.4rem); align-items:center; padding-block:clamp(2.5rem,6vw,5rem) }
+.foto-hotel img { aspect-ratio:9 / 7 }
+.hotel-texto h2 { font-size:clamp(2.05rem,4.2vw,3.8rem); letter-spacing:-.05em; max-width:14ch }
+.hotel-texto p:not(.identificador) { margin-block:.85rem 1.35rem; max-width:41ch }
+@media (max-width:730px) {
+  .hero-grade,.hotel-grade { grid-template-columns:1fr; gap:0 }
+  .hero-copia { padding-block:2.7rem 1.8rem }
+  .foto-hero { min-height:0; aspect-ratio:16 / 9; margin-bottom:1.25rem }
+  .hotel-grade { gap:1.5rem }
+  .hotel-texto { grid-row:1 }
+  .foto-hotel img { aspect-ratio:16 / 10 }
+}
+@media (max-width:360px) {
+  .hero-novo h1 { font-size:2.48rem }
+}
