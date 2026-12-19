@@ -164,3 +164,11 @@ textarea { resize:vertical }
   .atalhos-servico { gap:0 .85rem }
   .atalhos-servico a { min-height:44px }
 }
+
+
+/* Ícones com nome acessível e área de toque de 44 px. */
+.icones-rodape { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem }
+a.icone-link { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:.3rem; background:var(--paper); color:var(--link); text-decoration:none }
+a.icone-link svg { display:block; flex:none }
+a.icone-link:hover { background:#e8f2f7; border-color:#7699ad }
+.canais-contato .icone-link { margin-top:.35rem; justify-self:start }
