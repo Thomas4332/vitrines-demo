@@ -172,3 +172,11 @@ a.icone-link { display:inline-flex; align-items:center; justify-content:center; 
 a.icone-link svg { display:block; flex:none }
 a.icone-link:hover { background:#e8f2f7; border-color:#7699ad }
 .canais-contato .icone-link { margin-top:.35rem; justify-self:start }
+
+
+/* Atalho de atendimento: a marca é decorativa, e o texto nomeia a ação. */
+.whatsapp-marca { gap:.65rem; text-align:center }
+.whatsapp-marca img { display:block; flex:none; width:32px; height:32px; padding:3px; border-radius:4px; background:#fff; object-fit:contain }
+.secao p.aviso-whatsapp { margin-top:.45rem; max-width:36ch; font-size:.875rem }
+.aviso-whatsapp + .numero-contato { margin-top:.25rem }
+.bot, .icone-link { touch-action:manipulation }

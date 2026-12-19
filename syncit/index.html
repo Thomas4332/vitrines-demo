@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#ffffff">
   <title>Sync IT | Serviços de TI para empresas e hotéis</title>
   <link rel="icon" href="marca.png">
-  <link rel="stylesheet" href="estilo.css?v=7">
+  <link rel="stylesheet" href="estilo.css?v=8">
   <script defer src="contato.js"></script>
 </head>
 <body>
@@ -105,7 +105,10 @@
           <h2>Contato</h2>
           <p>Para conversar sobre um projeto, fale com a equipe comercial.</p>
           <address class="canais-contato">
-            <a class="bot" href="https://wa.me/5547991070975">Chamar no WhatsApp</a>
+            <a class="bot whatsapp-marca" href="https://wa.me/5547991070975?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Sync%20IT%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20servi%C3%A7os%20de%20TI." aria-describedby="whatsapp-aviso">
+              <img src="marca.png" alt="" width="32" height="32"> <span>Chamar no WhatsApp</span>
+            </a>
+            <p class="aviso-whatsapp" id="whatsapp-aviso">Abre o chat com uma mensagem pronta para enviar.</p>
             <span class="numero-contato">(47) 99107-0975</span>
             <a class="icone-link" href="mailto:contato@syncit.com.br" aria-label="Enviar e-mail para a Sync IT" title="Enviar e-mail para a Sync IT"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a>
           </address>
@@ -116,7 +119,7 @@
           <p id="nota">Este formulário é demonstrativo. Nada é enviado ou armazenado.</p>
           <div class="campos">
             <label for="nome">Nome</label><input id="nome" name="nome" maxlength="80" autocomplete="name" required>
-            <label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" required>
+            <label for="email">E-mail</label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" spellcheck="false" required>
             <label for="assunto">Assunto</label><select id="assunto" name="assunto" required><option value="">Selecione</option><option>Infraestrutura</option><option>Segurança</option><option>Nuvem</option><option>Suporte</option><option>Gestão de TI</option><option>Hotelaria</option></select>
             <label for="mensagem">Mensagem</label><textarea id="mensagem" name="mensagem" rows="4" maxlength="600" required></textarea>
           </div>
